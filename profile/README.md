@@ -1,115 +1,65 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Open-Galapagos/.github/main/profile/assets/galapagos-mark.png" width="140" alt="Galapagos"/>
+<img src="https://raw.githubusercontent.com/Open-Galapagos/.github/main/profile/assets/galapagos-mark.png" width="140" alt="Open Galapagos"/>
 
-# Galapagos 🐢
+# Open Galapagos 🐢
 
-**LLM-driven evolutionary search. One loop. Swappable slots.**
+### An open ecosystem for **LLM-driven evolutionary discovery**.
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1c6b4d?style=flat-square)](https://www.python.org/)
-[![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1c6b4d?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Version 0.3.0](https://img.shields.io/badge/version-0.3.0-1c6b4d?style=flat-square)](https://galapagos.dev)
-[![Scaffolds 8](https://img.shields.io/badge/scaffolds-8-1c6b4d?style=flat-square)](https://galapagos.dev)
-[![Tasks 230+](https://img.shields.io/badge/tasks-230%2B-1c6b4d?style=flat-square)](https://galapagos.dev)
-[![Docs](https://img.shields.io/badge/docs-galapagos.dev-1f9e92?style=flat-square)](https://galapagos.dev)
+*From the search loop, to the models that drive it, to the benchmarks that measure it — all in the open.*
 
-[Docs](https://galapagos.dev) · [Quickstart](https://galapagos.dev) · [Concepts](https://galapagos.dev) · [The Hub](https://galapagos.dev) · [Hugging Face](https://huggingface.co/minnesotanlp)
+<p align="center">
+  <a href="https://galapagos.dev"><img src="https://img.shields.io/badge/Docs-galapagos.dev-1f9e92.svg?style=flat-square&logo=googlechrome&logoColor=white" alt="Docs"/></a>
+  <a href="https://open-galapagos.github.io/evolution_finetuning/"><img src="https://img.shields.io/badge/Research-EFT-1c6b4d.svg?style=flat-square" alt="Research"/></a>
+  <a href="https://huggingface.co/minnesotanlp"><img src="https://img.shields.io/badge/Hugging%20Face-Models%20%26%20Data-FFD21E.svg?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"/></a>
+  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-1c6b4d.svg?style=flat-square" alt="Apache 2.0"/></a>
+</p>
 
 </div>
 
 ---
 
-Any LLM × **8 scaffolds** × **230+ tasks**. One component vocabulary. One leaderboard.
+After AlphaEvolve, LLM-driven evolutionary search exploded into a zoo of incompatible codebases — and the discovery know-how stayed locked inside bespoke scaffolds, never shared and never measured apples-to-apples.
 
-Galapagos is a user-friendly, open-source platform for **LLM-driven evolutionary search** on scientific-discovery and optimization tasks. Load an evolutionary-search **scaffold** and an evaluation **task** in a few lines, point them at *any* LLM, and let the loop evolve solutions that maximize a metric — circle packings, function minimizers, GPU kernels, algorithms, prompts, and more.
+**Open Galapagos** is building the open ecosystem to fix that. We treat discovery as a single problem with three layers — **a platform to run it, models that learn to do it, and benchmarks to measure it** — and we release every layer in the open.
 
-```python
-import galapagos as gx
+## 🌱 The ecosystem
 
-model    = gx.GalapagosModel.from_card(name="openai/gpt-5.5", host="openrouter")  # or name="mock" (offline)
-scaffold = gx.GalapagosScaffold.from_card(name="openevolve", model=model)
-task     = gx.GalapagosTask.from_card(name="circle_packing")
-result   = scaffold.run(task=task)
+> One loop, expressed as swappable components — surrounded by the models, data, and benchmarks that make it reproducible.
 
-print(result.best_score, result.summary)
-```
+### 🐢 Galapagos — the platform
+A user-friendly, open-source platform for **LLM-driven evolutionary search** on scientific-discovery and optimization tasks. Any LLM × **8 scaffolds** × **230+ tasks**, unified behind **one component vocabulary** (`Population · Selection · PromptBuilder · Proposer · Evaluator · Memory`) and **one leaderboard**. Methods, tasks, models, and discoveries are all shared as versioned **cards** — modeled on the Hugging Face Hub.
+→ [galapagos.dev](https://galapagos.dev)
 
-That's the whole loop: pick a method, pick a task, point at a model, run.
+### 🧬 Evolution Fine-Tuning — the research
+Today the discovery know-how lives in the *scaffold*, so every new task starts from zero. **Evolution Fine-Tuning (EFT)** moves that behavior *into the model* by turning evolutionary-search **trajectories** into supervision — teaching small open models *how* to evolve solutions and reuse the skill across tasks.
+→ [Project page](https://open-galapagos.github.io/evolution_finetuning/) · [Code](https://github.com/Open-Galapagos/evolution-fine-tuning)
 
-`name="mock"` swaps in a zero-cost **offline** model that still performs real perturbations — a run *improves* with no API key and no setup.
+### 🐤 The Finch family — the models
+Open LLMs (**2B → 9B**, plus KTO variants) trained with EFT to act as stronger **mutation operators** inside the loop — outperforming their base models by up to **+290%** on individual discovery tasks.
+→ [Models & datasets on Hugging Face](https://huggingface.co/minnesotanlp)
 
-## Cards: the protocol
+### 🗺️ Open benchmarks & the Hub
+A growing registry of reproducible discovery tasks across math, code, GPU kernels, and scientific optimization — with a **leaderboard** and **verification** flow so every published result is comparable and auditable.
 
-After AlphaEvolve, LLM-evolution methods exploded — OpenEvolve, ShinkaEvolve, GEPA, AdaEvolve, EvoX, Meta-Harness, and more. Each is structurally the **same loop** (select → prompt → propose → evaluate → repeat), but each shipped as an incompatible codebase with a bespoke harness, so published numbers were never apples-to-apples. Galapagos unifies them behind **one component vocabulary** and **one leaderboard**.
+## 💡 What we believe
 
-What makes that work is the **card**: a versioned YAML, modeled on the model & dataset cards of the Hugging Face Hub. A card is the single source of truth shared by the local library *and* the live Hub — the same YAML loads a method on your laptop and lists it in the registry. There are four kinds:
-
-| Card kind | Describes | Publish it to… |
-| --- | --- | --- |
-| **Scaffold card** | an evolutionary-search method (its six components) | share your method |
-| **Task card** | an evaluation task + its scorer | share your benchmark |
-| **Model card** | an LLM backend + host | share a model config |
-| **Verification card** | a discovery — best solution + trajectory | submit a result |
-
-## The six components
-
-Every method in Galapagos — yours included — is a composition of **six components** over the unit of evolution, the **Genome** (`content`, `scores`, `metadata`, `artifacts`).
-
-| # | Component | Role | Built-ins |
-| --- | --- | --- | --- |
-| 1 | `Population` | the store of evolved genomes (add / query / best) | `InMemoryPopulation`, `IslandPopulation` |
-| 2 | `SelectionPolicy` | picks the parent + inspirations each step | `ExploreExploitPolicy`, `UCBBanditPolicy`, `IdentityPolicy` |
-| 3 | `PromptBuilder` | renders the prompt — pure formatting, no selection | `DefaultPromptBuilder` |
-| 4 | `Proposer` | the variation operator that produces a new genome | `DiffProposer`, `CrossoverProposer` |
-| 5 | `Evaluator` | the pure scorer (supplied by the task) | `SubprocessEvaluator` |
-| 6 | `Memory` | optional free-form knowledge (read / write) | `NullMemory`, `ScratchpadMemory` |
-
-**The loop, in one sentence:** select parents from the **Population** → build a prompt from them and **Memory** → **propose** a new candidate → **evaluate** it → add the scored **Genome** back to the Population → observe; repeat until the budget (`max_iterations` / `target_score` / `max_usd` / `patience` / `wallclock_s`) is hit.
-
-Swap any slot. Keep the rest. That's a new method.
-
-## Runnable now
-
-**8 bundled scaffolds, all runnable:**
-
-```
-adaevolve   beam_search   best_of_n   best_of_n_attempts   evox   meta_harness   openevolve   topk
-```
-
-**230+ bundled tasks.** Quickstart-ready examples: `circle_packing`, `function_minimization`, `playground_sphere`.
-
-```python
-gx.available_scaffolds()    # every scaffold card
-gx.available_tasks()        # every task card
-gx.registered_scaffolds()   # the runnable subset (all 8)
-```
-
-## The Hub
-
-The Hub turns cards into a community platform. Three pieces:
-
-- **Registry** — browse and load scaffold cards, task cards, and model cards.
-- **Leaderboard** — per-task rankings of *scaffold × model* runs, so every published number is apples-to-apples.
-- **Verification** — submit a discovery as a `VerificationCard` (best solution + trajectory) for expert review. Status flows `unverified → under_review → verified`.
-
-## 🧬 Research: Evolution Fine-Tuning
-
-Beyond the platform, we research how to move discovery know-how *into* open models. **[Evolution Fine-Tuning (EFT)](https://github.com/Open-Galapagos/evolution-fine-tuning)** turns evolutionary-search trajectories into supervision, training the open **[Finch model family](https://huggingface.co/minnesotanlp)** to act as stronger mutation operators inside the loop.
-
-[Project page](https://open-galapagos.github.io/evolution_finetuning/) · [Code](https://github.com/Open-Galapagos/evolution-fine-tuning) · [Dataset](https://huggingface.co/datasets/minnesotanlp/Finch-Collection)
+- **Discovery should be open.** Methods, models, tasks, and results — not just papers.
+- **One loop, many methods.** A shared vocabulary makes published numbers apples-to-apples.
+- **Put the know-how in the model.** The search shouldn't have to restart from zero every time.
 
 ## 🤝 Get involved
 
-Contributions are first-class: a new method is a scaffold card, a new benchmark is a task card, a new result is a verification card.
+A new method is a scaffold card. A new benchmark is a task card. A new result is a verification card. A new model is a checkpoint.
 
 - ⭐ **Star** our repositories to follow along.
 - 🤗 Explore our **[models & datasets on Hugging Face](https://huggingface.co/minnesotanlp)**.
-- 💬 Open an **issue** or **discussion** — new scaffolds, tasks, and collaborators welcome.
+- 💬 Open an **issue** or **discussion** — new scaffolds, tasks, models, and collaborators are all welcome.
 
 <div align="center">
 
 ---
 
-<sub>Galapagos is released under the Apache-2.0 license · built with the community 🌱</sub>
+<sub>Open Galapagos · open-source LLM-driven evolutionary discovery · Apache-2.0 · built with the community 🌱</sub>
 
 </div>
